@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entertainment Design Co.</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="manifest" href="assets/images/site.webmanifest">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Manrope:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Giveny Regular */
+      @font-face {
+        font-family: "Giveny";
+        src: url("assets/fonts/giveny-regular.woff2") format("woff2"),
+          url("assets/fonts/giveny-regular.woff") format("woff"),
+          url("assets/fonts/giveny-regular.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* Giveny Italic */
+      @font-face {
+        font-family: "Giveny";
+        src: url("assets/fonts/giveny-italic.woff2") format("woff2"),
+          url("assets/fonts/giveny-italic.woff") format("woff"),
+          url("assets/fonts/giveny-italic.ttf") format("truetype");
+        font-weight: normal;
+        font-style: italic;
+        font-display: swap;
+      }
+
+      body {
+        font-family: "Manrope", sans-serif;
+      }
+      .luxury-font {
+        font-family: "Giveny", serif;
+        letter-spacing: 0.15em;
+      }
+      .luxury-gold {
+        color: #bfa46f;
+      }
+      .luxury-border {
+        border-color: #bfa46f;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 text-gray-800 flex flex-col h-screen">
+    <!-- Logo (Visible on mobile/tablet only) -->
+    <div class="block md:hidden text-center py-6">
+      <img
+        src="assets/images/edc-logo.svg"
+        alt="EDC Logo"
+        class="h-16 sm:h-20 object-contain mx-auto"
+      />
+    </div>
+
+    <!-- 3 Column Split Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-3 flex-grow">
+      <!-- Invites -->
+      <a
+        href="https://invites.edc.co.in"
+        class="relative flex items-center justify-center border-b md:border-b-0 md:border-r border-gray-300 bg-gray-100 hover:opacity-90 transition bg-[url('assets/images/slider-invites.jpg')] bg-cover bg-center"
+      >
+        <span
+          class="luxury-font text-xs md:text-sm tracking-widest text-gray-600 absolute bottom-6 left-1/2 -translate-x-1/2"
+        >
+          INVITES
+        </span>
+      </a>
+
+      <!-- Gifts -->
+      <a
+        href="https://fleurdelis.co"
+        class="relative h-full border-b md:border-b-0 md:border-r border-gray-300 bg-gray-100 hover:opacity-90 transition bg-[url('assets/images/slider-gifts.jpg')] bg-cover bg-center"
+      >
+        <!-- Logo perfectly centered on desktop/laptop -->
+        <div class="hidden md:flex absolute inset-0 items-center justify-center pointer-events-none">
+          <img
+            src="assets/images/edc-logo.svg"
+            alt="EDC Logo"
+            class="h-20 lg:h-28 xl:h-32 object-contain"
+          />
+        </div>
+
+        <!-- Bottom text -->
+        <span
+          class="luxury-font text-xs md:text-sm tracking-widest text-gray-600 absolute bottom-6 left-1/2 -translate-x-1/2"
+        >
+          GIFTS
+        </span>
+      </a>
+
+      <!-- Events -->
+      <a
+        href="https://events.edc.co.in"
+        class="relative flex items-center justify-center bg-gray-100 hover:opacity-90 transition bg-[url('assets/images/slider-events.jpg')] bg-cover bg-center"
+      >
+        <span
+          class="luxury-font text-xs md:text-sm tracking-widest text-gray-600 absolute bottom-6 left-1/2 -translate-x-1/2 text-center px-4"
+        >
+          SPACES, EVENTS & EXPERIENCES
+        </span>
+      </a>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer
+      class="border-t luxury-border py-3 text-center text-[10px] sm:text-xs md:text-sm tracking-widest luxury-gold"
+    >
+      © 2025 Entertainment Design Co. All Rights Reserved.
+    </footer>
+
+  </body>
+</html>

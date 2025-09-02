@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entertainment Design Co.</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="manifest" href="assets/images/site.webmanifest">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Manrope:wght@400;500&display=swap" rel="stylesheet"/>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Giveny Regular */
+        @font-face {
+            font-family: 'Giveny';
+            src: url('assets/fonts/giveny-regular.woff2') format('woff2'),
+                url('assets/fonts/giveny-regular.woff') format('woff'),
+                url('assets/fonts/giveny-regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Giveny Italic */
+        @font-face {
+            font-family: 'Giveny';
+            src: url('assets/fonts/giveny-italic.woff2') format('woff2'),
+                 url('assets/fonts/giveny-italic.woff') format('woff'),
+                 url('assets/fonts/giveny-italic.ttf') format('truetype');
+            font-weight: normal;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        :root {
+            --luxury-gold: #bfa46f;
+            --luxury-dark: #1a1a1a;
+            --luxury-light: #f8f5f0;
+            --luxury-mid: #3c3c3c;
+        }
+
+        body {
+            font-family: "Manrope", sans-serif;
+            background-color: var(--luxury-light);
+            color: var(--luxury-dark);
+            overflow-x: hidden;
+        }
+        
+        .luxury-font {
+            font-family: "Giveny", serif;
+            letter-spacing: 0.15em;
+        }
+        
+        .luxury-gold {
+            color: var(--luxury-gold);
+        }
+        
+        .luxury-border {
+            border-color: var(--luxury-gold);
+        }
+        
+        .bg-luxury-dark {
+            background-color: var(--luxury-dark);
+        }
+        
+        .bg-luxury-gold {
+            background-color: var(--luxury-gold);
+        }
+        
+        .hover-zoom {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .hover-zoom img {
+            transition: transform 0.7s ease;
+        }
+        
+        .hover-zoom:hover img {
+            transform: scale(1.08);
+        }
+        
+        .hover-underline span {
+            position: relative;
+        }
+        
+        .hover-underline span::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0%;
+            height: 1px;
+            background: var(--luxury-gold);
+            transition: all 0.4s ease;
+            transform: translateX(-50%);
+        }
+        
+        .hover-underline:hover span::after {
+            width: 60%;
+        }
+        
+        .section-overlay {
+            position: relative;
+        }
+        
+        .section-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.4));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+        
+        .section-overlay:hover::before {
+            opacity: 1;
+        }
+        
+        .section-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--luxury-gold);
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 4px;
+        }
+        
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Loading animation */
+        .loading-bar {
+            width: 0;
+            height: 2px;
+            background-color: var(--luxury-gold);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            transition: width 0.4s ease;
+        }
+        
+        /* Enhanced UI/UX Styles */
+        .nav-container {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+        
+        .nav-scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        
+        .mobile-menu {
+            background: rgba(26, 26, 26, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        
+        .menu-item {
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 50%;
+            background: var(--luxury-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .menu-item:hover::after {
+            width: 100%;
+        }
+        
+        .card-content {
+            transition: all 0.4s ease;
+        }
+        
+        .card-hover-effect:hover .card-content {
+            transform: translateY(-8px);
+        }
+        
+        /* Responsive adjustments */
+        @media (min-width: 768px) {
+            .main-grid {
+                grid-template-columns: repeat(3, 1fr);
+                height: calc(100vh - 80px);
+                max-height: calc(100vh - 80px);
+                overflow: hidden;
+            }
+            
+            .card-section {
+                height: 100%;
+                min-height: auto;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-section {
+                height: 50vh;
+                min-height: 50vh;
+            }
+        }
+        
+        /* Smooth transitions */
+        * {
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        /* Improved focus states for accessibility */
+        a:focus, button:focus {
+            outline: 2px solid var(--luxury-gold);
+            outline-offset: 2px;
+        }
+        
+        /* Subtle pattern overlay for cards */
+        .card-pattern::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23bfa46f' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Mobile menu improvements */
+        .mobile-menu-item {
+            position: relative;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .mobile-menu.open .mobile-menu-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu.open .mobile-menu-item:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .mobile-menu.open .mobile-menu-item:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .mobile-menu.open .mobile-menu-item:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        /* Footer copyright text adjustments */
+        .footer-copyright {
+            font-size: 0.65rem; /* 10.4px */
+            letter-spacing: 0.1em;
+            padding: 0 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-copyright {
+                font-size: 0.75rem; /* 12px */
+            }
+        }
+        
+        /* Logo adjustments for different screen sizes */
+        .logo-container {
+            width: 197.2px; /* 493px / 2.5 */
+            height: 49.6px; /* 124px / 2.5 */
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+        
+        @media (max-width: 640px) {
+            .logo-container {
+                width: 164.3px; /* 493px / 3 */
+                height: 41.3px; /* 124px / 3 */
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .logo-container {
+                width: 246.5px; /* 493px / 2 */
+                height: 62px; /* 124px / 2 */
+            }
+        }
+        
+        /* Mobile menu item border animation */
+        .mobile-menu-item {
+            position: relative;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        
+        .mobile-menu-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 50%;
+            background: var(--luxury-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .mobile-menu-item:hover::after {
+            width: 60%;
+        }
+    </style>
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <!-- Loading bar -->
+    <div class="loading-bar" id="loadingBar"></div>
+    
+    <!-- Navigation -->
+    <nav id="mainNav" class="fixed w-full z-50 nav-container py-4 px-4 md:px-6 border-b luxury-border">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo - Updated with proper dimensions -->
+            <a href="#" class="flex items-center luxury-gold logo-container" aria-label="Entertainment Design Co. Home">
+                <img src="assets/images/edc-logo.svg" alt="EDC Logo" />
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="https://invites.edc.co.in" class="menu-item text-xs luxury-font tracking-widest luxury-gold">
+                    <span>INVITES</span>
+                </a>
+                <span class="nav-dot"></span>
+                <a href="https://fleurdelis.co" class="menu-item text-xs luxury-font tracking-widest luxury-gold">
+                    <span>GIFTS</span>
+                </a>
+                <span class="nav-dot"></span>
+                <a href="https://events.edc.co.in" class="menu-item text-xs luxury-font tracking-widest luxury-gold">
+                    <span>EVENTS</span>
+                </a>
+            </div>
+            
+            <!-- Mobile menu button -->
+            <button id="mobileMenuButton" class="md:hidden luxury-gold p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open menu">
+                <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 flex flex-col items-center justify-center space-y-2 md:space-y-4">
+        <button id="closeMenuButton" class="absolute top-6 right-6 luxury-gold p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="Close menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        
+        <a href="https://invites.edc.co.in" class="mobile-menu-item text-xl md:text-2xl luxury-font tracking-widest text-white hover:text-luxury-gold transition">
+            INVITES
+        </a>
+        
+        <a href="https://fleurdelis.co" class="mobile-menu-item text-xl md:text-2xl luxury-font tracking-widest text-white hover:text-luxury-gold transition">
+            GIFTS
+        </a>
+        
+        <a href="https://events.edc.co.in" class="mobile-menu-item text-xl md:text-2xl luxury-font tracking-widest text-white hover:text-luxury-gold transition text-center px-4">
+            SPACES, EVENTS & EXPERIENCES
+        </a>
+        
+        <div class="absolute bottom-8 text-xs luxury-font tracking-widest text-white/60">
+            © 2025 ENTERTAINMENT DESIGN CO.
+        </div>
+    </div>
+
+    <!-- Main Content - 3 Column Split Layout -->
+    <main class="flex-grow main-grid grid mt-16">
+      <!-- Invites Section -->
+      <a
+        href="https://invites.edc.co.in"
+        class="card-section card-hover-effect section-overlay group relative flex items-center justify-center border-b md:border-b-0 md:border-r luxury-border bg-cover bg-center card-pattern"
+        style="background-image: url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')"
+      >
+        <div class="section-content text-center p-6 animate-fade-in-up">
+          <h2 class="luxury-font text-2xl md:text-3xl lg:text-4xl text-white mb-2 md:mb-4 tracking-widest">INVITES</h2>
+          <p class="text-white/80 text-sm max-w-xs mx-auto hidden md:block">Elegant and sophisticated invitations for your exclusive events</p>
+          <div class="mt-4 md:mt-6 luxury-gold hidden md:block">
+            <i class="fas fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
+          </div>
+        </div>
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 luxury-font text-xs tracking-widest text-white/70">
+          INVITES
+        </div>
+      </a>
+
+      <!-- Gifts Section (Center Logo + Text) -->
+      <a
+        href="https://fleurdelis.co"
+        class="card-section card-hover-effect section-overlay group relative flex items-center justify-center border-b md:border-b-0 md:border-r luxury-border bg-cover bg-center card-pattern"
+        style="background-image: url('https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80')"
+      >
+        <div class="section-content text-center p-6 animate-fade-in-up">
+          <!-- Centered Logo -->
+          <h2 class="luxury-font text-2xl md:text-3xl lg:text-4xl text-white mb-2 md:mb-4 tracking-widest">GIFTS</h2>
+          <p class="text-white/80 text-sm max-w-xs mx-auto hidden md:block">Luxurious gifts and presentations for discerning tastes</p>
+          <div class="mt-4 md:mt-6 luxury-gold hidden md:block">
+            <i class="fas fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
+          </div>
+        </div>
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 luxury-font text-xs tracking-widest text-white/70">
+          GIFTS
+        </div>
+      </a>
+
+      <!-- Events Section -->
+      <a
+        href="https://events.edc.co.in"
+        class="card-section card-hover-effect section-overlay group relative flex items-center justify-center bg-cover bg-center card-pattern"
+        style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')"
+      >
+        <div class="section-content text-center p-6 animate-fade-in-up">
+          <h2 class="luxury-font text-2xl md:text-3xl lg:text-4xl text-white mb-2 md:mb-4 tracking-widest">EXPERIENCES</h2>
+          <p class="text-white/80 text-sm max-w-xs mx-auto hidden md:block">Creating unforgettable events and experiences in extraordinary spaces</p>
+          <div class="mt-4 md:mt-6 luxury-gold hidden md:block">
+            <i class="fas fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
+          </div>
+        </div>
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 luxury-font text-xs tracking-widest text-white/70 text-center px-4">
+          SPACES, EVENTS & EXPERIENCES
+        </div>
+      </a>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t luxury-border py-4 text-center luxury-gold bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="luxury-font footer-copyright tracking-widest whitespace-nowrap overflow-hidden text-ellipsis">
+                © 2025 ENTERTAINMENT DESIGN CO. ALL RIGHTS RESERVED.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Loading animation
+        window.addEventListener('load', () => {
+            const loadingBar = document.getElementById('loadingBar');
+            loadingBar.style.width = '100%';
+            
+            setTimeout(() => {
+                loadingBar.style.opacity = '0';
+            }, 800);
+        });
+        
+        // Mobile menu functionality
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const closeMenuButton = document.getElementById('closeMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        let menuOpen = false;
+        
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+            } else {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>';
+            }
+        }
+        
+        mobileMenuButton.addEventListener('click', toggleMenu);
+        
+        closeMenuButton.addEventListener('click', () => {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = 'auto';
+            menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>';
+        });
+        
+        // Close menu when clicking outside
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                menuOpen = false;
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>';
+            }
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('mainNav');
+        let lastScrollY = window.scrollY;
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+            
+            lastScrollY = window.scrollY;
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all section contents
+        document.querySelectorAll('.section-content').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Prevent scrolling on desktop
+        if (window.innerWidth >= 768) {
+            document.body.style.overflow = 'hidden';
+            
+            // Allow scrolling only if content overflows
+            window.addEventListener('resize', () => {
+                const sections = document.querySelectorAll('.card-section');
+                let hasOverflow = false;
+                
+                sections.forEach(section => {
+                    if (section.scrollHeight > section.clientHeight) {
+                        hasOverflow = true;
+                    }
+                });
+                
+                document.body.style.overflow = hasOverflow ? 'auto' : 'hidden';
+            });
+        }
+    </script>
+  </body>
+</html>

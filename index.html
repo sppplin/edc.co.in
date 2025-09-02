@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entertainment Design Co.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="manifest" href="assets/images/site.webmanifest">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Manrope:wght@400;500&display=swap" rel="stylesheet"/>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Giveny Regular */
+        @font-face {
+            font-family: 'Giveny';
+            src: url('assets/fonts/giveny-regular.woff2') format('woff2'),
+                url('assets/fonts/giveny-regular.woff') format('woff'),
+                url('assets/fonts/giveny-regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Giveny Italic */
+        @font-face {
+            font-family: 'Giveny';
+            src: url('assets/fonts/giveny-italic.woff2') format('woff2'),
+                 url('assets/fonts/giveny-italic.woff') format('woff'),
+                 url('assets/fonts/giveny-italic.ttf') format('truetype');
+            font-weight: normal;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        :root {
+            --luxury-gold: #bfa46f;
+            --luxury-dark: #1a1a1a;
+            --luxury-light: #f8f5f0;
+            --luxury-mid: #3c3c3c;
+        }
+
+        body {
+            font-family: "Manrope", sans-serif;
+            background-color: var(--luxury-dark);
+            color: var(--luxury-light);
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .luxury-font {
+            font-family: "Giveny", serif;
+            letter-spacing: 0.15em;
+        }
+        
+        .luxury-gold {
+            color: var(--luxury-gold);
+        }
+        
+        .luxury-border {
+            border-color: var(--luxury-gold);
+        }
+        
+        .bg-luxury-dark {
+            background-color: var(--luxury-dark);
+        }
+        
+        .bg-luxury-gold {
+            background-color: var(--luxury-gold);
+        }
+        
+        /* Vertical slider container */
+        .slider-container {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Individual slides */
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: transform;
+        }
+        
+        /* Slide content */
+        .slide-content {
+            max-width: 1200px;
+            width: 90%;
+            padding: 2rem;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        /* Background overlay for better text visibility */
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Background images for each slide */
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: transform;
+        }
+        
+        .slide-bg.invites {
+            background-image: url('assets/images/slider-invites.jpg');
+        }
+        
+        .slide-bg.gifts {
+            background-image: url('assets/images/slider-gifts.jpg');
+        }
+        
+        .slide-bg.events {
+            background-image: url('assets/images/slider-events.jpg');
+        }
+        
+        /* Navigation dots */
+        .navigation-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: transparent;
+            border: 1px solid var(--luxury-gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .dot.active {
+            background: var(--luxury-gold);
+        }
+        
+        .dot::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--luxury-gold);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        
+        .dot:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* Navigation arrows */
+        .nav-arrow {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            color: var(--luxury-gold);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid transparent;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .nav-arrow:hover {
+            border-color: var(--luxury-gold);
+        }
+        
+        .nav-arrow.down {
+            bottom: 2rem;
+        }
+        
+        .nav-arrow.hidden {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        /* Logo - Centered at Top with specific dimensions */
+        .logo {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: auto;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Logo text fallback */
+        .logo-text {
+            font-family: "Giveny", serif;
+            color: #bfa46f;
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+        }
+        
+        /* Slide Up Button - Bottom Right */
+        .slide-up-button {
+            position: fixed;
+            right: 2rem;
+            bottom: 2rem;
+            z-index: 100;
+            color: var(--luxury-gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid var(--luxury-gold);
+            border-radius: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .slide-up-button:hover {
+            background: rgba(191, 164, 111, 0.2);
+        }
+        
+        .slide-up-button span {
+            font-family: "Manrope", sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            margin-top: 0.25rem;
+        }
+        
+        .slide-up-button.hidden {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        /* Footer - Centered on Mobile */
+        .footer {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 100;
+            text-align: left;
+        }
+        
+        /* Text animation */
+        .slide-title {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .slide-description {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.2s;
+        }
+        
+        .slide-button {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.4s;
+        }
+        
+        .slide.active .slide-title,
+        .slide.active .slide-description,
+        .slide.active .slide-button {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .navigation-dots {
+                right: 1rem;
+            }
+            
+            /* Centered footer on mobile */
+            .footer {
+                width: 100%;
+                left: 0;
+                text-align: center;
+                bottom: 1.5rem;
+            }
+            
+            .nav-arrow {
+                font-size: 1.5rem;
+            }
+            
+            .nav-arrow.down {
+                bottom: 7rem; /* Adjusted to make space for the slide up button */
+            }
+            
+            .slide-content {
+                padding: 1rem;
+            }
+            
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .slide-description {
+                font-size: 1rem;
+            }
+            
+            /* Adjust slide up button for mobile */
+            .slide-up-button {
+                right: 1rem;
+                bottom: 5rem; /* Increased margin from bottom */
+                padding: 0.5rem 1rem;
+            }
+            
+            /* Logo adjustments for mobile */
+            .logo {
+                top: 1.5rem;
+                width: auto; /* Slightly smaller on mobile */
+                height: 50px; /* Maintain aspect ratio */
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+        }
+
+         @media (max-width: 989px) {
+            .slide-up-button {
+                display: none; /* Hide on very small devices */
+            }
+         }
+
+        /* For very small mobile devices */
+        @media (max-width: 380px) {
+            .footer {
+                bottom: 1rem;
+            }
+            
+            .slide-title {
+                font-size: 1.75rem;
+            }
+            
+            .slide-up-button {
+                bottom: 4.5rem; /* Increased margin from bottom */
+                right: 0.5rem;
+                padding: 0.5rem 0.75rem;
+            }
+            
+            .slide-up-button span {
+                font-size: 0.65rem;
+            }
+            
+            .nav-arrow.down {
+                bottom: 6.5rem;
+            }
+            
+            .logo {
+                top: 1rem;
+                width: auto; /* Even smaller on very small devices */
+                height: 45px; /* Maintain aspect ratio */
+            }
+            
+            .logo-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Vertical Slider Container -->
+    <div class="slider-container" id="slider">
+        <!-- Invites Slide -->
+        <div class="slide" data-index="0">
+            <div class="slide-bg invites"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <h2 class="luxury-font text-3xl md:text-6xl luxury-gold mb-6 slide-title">EXQUISITE INVITATIONS</h2>
+                <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto slide-description">
+                    Crafted with precision and elegance, our invitations set the tone for your exceptional events.
+                </p>
+                <a href="https://invites.edc.co.in" class="inline-block border luxury-border px-8 py-3 luxury-gold luxury-font tracking-widest text-sm slide-button">
+                    DISCOVER INVITES
+                </a>
+            </div>
+        </div>
+        
+        <!-- Gifts Slide -->
+        <div class="slide" data-index="1">
+            <div class="slide-bg gifts"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <h2 class="luxury-font text-3xl md:text-6xl luxury-gold mb-6 slide-title">LUXURY GIFTS</h2>
+                <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto slide-description">
+                    Thoughtfully curated presents that speak volumes of your appreciation and taste.
+                </p>
+                <a href="https://fleurdelis.co" class="inline-block border luxury-border px-8 py-3 luxury-gold luxury-font tracking-widest text-sm slide-button">
+                    EXPLORE GIFTS
+                </a>
+            </div>
+        </div>
+        
+        <!-- Events Slide -->
+        <div class="slide" data-index="2">
+            <div class="slide-bg events"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <h2 class="luxury-font text-3xl md:text-6xl luxury-gold mb-6 slide-title">UNFORGETTABLE EVENTS</h2>
+                <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto slide-description">
+                    Creating exceptional experiences in extraordinary spaces that leave lasting impressions.
+                </p>
+                <a href="https://events.edc.co.in" class="inline-block border luxury-border px-8 py-3 luxury-gold luxury-font tracking-widest text-sm slide-button">
+                    EXPERIENCE EVENTS
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation Dots -->
+    <div class="navigation-dots">
+        <div class="dot active" data-index="0"></div>
+        <div class="dot" data-index="1"></div>
+        <div class="dot" data-index="2"></div>
+    </div>
+    
+    <!-- Down Arrow -->
+    <div class="nav-arrow down" id="arrow-down">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+    
+    <!-- Slide Up Button - Bottom Right -->
+    <div class="slide-up-button hidden" id="slide-up-btn">
+        <i class="fas fa-chevron-up"></i>
+        <span>SLIDE UP</span>
+    </div>
+    
+    <!-- Logo - Centered at Top with specific dimensions -->
+    <div class="logo">
+        <!-- Replace with your actual logo -->
+        <img src="assets/images/edc-logo.svg" alt="Entertainment Design Co." onerror="this.style.display='none'; document.querySelector('.logo-text').style.display='block';">
+        <div class="logo-text" style="display: none;">EDC</div>
+    </div>
+    
+    <!-- Footer - Centered on Mobile -->
+    <div class="footer luxury-font text-xs luxury-gold tracking-widest">
+        © 2025 ENTERTAINMENT DESIGN CO.
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.getElementById('slider');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            const arrowDown = document.getElementById('arrow-down');
+            const slideUpBtn = document.getElementById('slide-up-btn');
+            const totalSlides = slides.length;
+            let currentSlide = 0;
+            
+            // Initialize slider
+            function initSlider() {
+                // Set initial positions
+                slides.forEach((slide, index) => {
+                    if (index === 0) {
+                        slide.style.transform = 'translateY(0)';
+                        slide.classList.add('active');
+                    } else {
+                        slide.style.transform = `translateY(${100 * index}%)`;
+                    }
+                });
+                
+                // Update navigation
+                updateNavigation();
+            }
+            
+            // Update navigation state
+            function updateNavigation() {
+                // Update dots
+                dots.forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+                
+                // Show/hide arrows based on position
+                if (currentSlide === totalSlides - 1) {
+                    arrowDown.classList.add('hidden');
+                } else {
+                    arrowDown.classList.remove('hidden');
+                }
+                
+                // Show/hide slide up button based on position
+                if (currentSlide === 0) {
+                    slideUpBtn.classList.add('hidden');
+                } else {
+                    slideUpBtn.classList.remove('hidden');
+                }
+            }
+            
+            // Go to specific slide
+            function goToSlide(index) {
+                if (index < 0 || index >= totalSlides) return;
+                
+                // Update slides
+                slides.forEach((slide, i) => {
+                    slide.style.transform = `translateY(${100 * (i - index)}%)`;
+                    
+                    if (i === index) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+                
+                currentSlide = index;
+                updateNavigation();
+            }
+            
+            // Go to next slide
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    goToSlide(currentSlide + 1);
+                }
+            }
+            
+            // Go to previous slide
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    goToSlide(currentSlide - 1);
+                }
+            }
+            
+            // Event listeners for arrows
+            arrowDown.addEventListener('click', nextSlide);
+            slideUpBtn.addEventListener('click', prevSlide);
+            
+            // Event listeners for dots
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    goToSlide(index);
+                });
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowUp') {
+                    prevSlide();
+                } else if (e.key === 'ArrowDown') {
+                    nextSlide();
+                } else if (e.key === 'Home') {
+                    goToSlide(0);
+                }
+            });
+            
+            // Swipe handling for touch devices
+            let touchStartY = 0;
+            let touchEndY = 0;
+            
+            slider.addEventListener('touchstart', function(e) {
+                touchStartY = e.changedTouches[0].screenY;
+            }, false);
+            
+            slider.addEventListener('touchend', function(e) {
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe();
+            }, false);
+            
+            function handleSwipe() {
+                const swipeThreshold = 50; // Minimum swipe distance
+                
+                if (touchEndY < touchStartY - swipeThreshold) {
+                    // Swipe up - next slide
+                    nextSlide();
+                } else if (touchEndY > touchStartY + swipeThreshold) {
+                    // Swipe down - previous slide
+                    prevSlide();
+                }
+            }
+            
+            // Mouse wheel navigation
+            let wheelTimeout;
+            slider.addEventListener('wheel', function(e) {
+                clearTimeout(wheelTimeout);
+                
+                // Prevent default scrolling
+                e.preventDefault();
+                
+                // Use timeout to prevent too many events
+                wheelTimeout = setTimeout(function() {
+                    if (e.deltaY > 0) {
+                        nextSlide();
+                    } else if (e.deltaY < 0) {
+                        prevSlide();
+                    }
+                }, 100);
+            }, { passive: false });
+            
+            // Initialize the slider
+            initSlider();
+        });
+    </script>
+</body>
+</html>
